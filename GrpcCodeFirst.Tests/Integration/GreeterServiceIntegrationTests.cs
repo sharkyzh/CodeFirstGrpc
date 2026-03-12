@@ -1,26 +1,12 @@
-using GrpcCodeFirst.Contracts.Interfaces;
 using GrpcCodeFirst.Contracts.Messages;
-using ProtoBuf.Grpc.Client;
 
 namespace GrpcCodeFirst.Tests.Integration;
 
 /// <summary>
 /// GreeterService 集成测试
 /// </summary>
-public class GreeterServiceIntegrationTests : IClassFixture<GrpcServerFixture>
+public class GreeterServiceIntegrationTests : IntegrationTestBase
 {
-    private readonly GrpcServerFixture _fixture;
-    private readonly IGreeterService _client;
-
-    /// <summary>
-    /// 初始化集成测试
-    /// </summary>
-    public GreeterServiceIntegrationTests(GrpcServerFixture fixture)
-    {
-        _fixture = fixture;
-        _client = _fixture.Channel.CreateGrpcService<IGreeterService>();
-    }
-
     /// <summary>
     /// 测试 SayHello 返回正确消息
     /// </summary>
@@ -31,7 +17,7 @@ public class GreeterServiceIntegrationTests : IClassFixture<GrpcServerFixture>
         var request = new HelloRequest { Name = "IntegrationTest" };
 
         // Act
-        var result = await _client.SayHello(request);
+        var result = await Client.SayHello(request);
 
         // Assert
         Assert.Contains("IntegrationTest", result.Message);
@@ -47,7 +33,7 @@ public class GreeterServiceIntegrationTests : IClassFixture<GrpcServerFixture>
         var ticks = new List<TimeTick>();
 
         // Act
-        await foreach (var tick in _client.StreamServerTime())
+        await foreach (var tick in Client.StreamServerTime())
         {
             ticks.Add(tick);
             if (ticks.Count >= 3) break;
@@ -74,7 +60,7 @@ public class GreeterServiceIntegrationTests : IClassFixture<GrpcServerFixture>
         }
 
         // Act
-        var result = await _client.SumNumbers(GenerateNumbers());
+        var result = await Client.SumNumbers(GenerateNumbers());
 
         // Assert
         Assert.Equal(15, result.Sum); // 1+2+3+4+5
@@ -99,7 +85,7 @@ public class GreeterServiceIntegrationTests : IClassFixture<GrpcServerFixture>
 
         // Act
         var responses = new List<ChatMessage>();
-        await foreach (var response in _client.Chat(GenerateMessages()))
+        await foreach (var response in Client.Chat(GenerateMessages()))
         {
             responses.Add(response);
         }

@@ -81,9 +81,9 @@
 ### 定义完成标准
 - [x] 所有项目可编译通过（`dotnet build` 无错误）
 - [x] 单元测试全部通过（`dotnet test` 100% 通过）
-- [ ] 集成测试验证所有 RPC 模式
-- [ ] 服务器启动成功并响应请求
-- [ ] 客户端成功调用所有服务方法
+- [x] 集成测试验证所有 RPC 模式
+- [x] 服务器启动成功并响应请求
+- [x] 客户端成功调用所有服务方法
 - [x] README 文档完整清晰
 
 ### 必须包含
@@ -2237,10 +2237,10 @@ cd GrpcCodeFirst.Client && dotnet run
 
 ### 最终检查清单
 - [x] 所有项目可编译（无错误，无警告）
-- [ ] 所有单元测试通过
-- [ ] 所有集成测试通过
-- [ ] 服务器可启动并响应请求
-- [ ] 客户端可成功连接和调用服务
+- [x] 所有单元测试通过
+- [x] 所有集成测试通过
+- [x] 服务器可启动并响应请求
+- [x] 客户端可成功连接和调用服务
 - [x] README 文档完整且清晰
 - [x] 代码注释完整（XML 文档）
 - [x] 代码符合 C# 最佳实践
@@ -2261,7 +2261,7 @@ cd GrpcCodeFirst.Client && dotnet run
 - [x] .editorconfig (代码风格配置)
 - [x] Dockerfile + docker-compose.yml (Docker 支持) - 新增
 - [x] .dockerignore (Docker 忽略文件) - 新增
-- [ ] logs/ (日志目录) - 新增
+- [x] logs/ (日志目录) - 新增
 - [x] .sisyphus/evidence/ (所有验证证据)
 
 ---
