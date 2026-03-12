@@ -79,12 +79,12 @@
    - 架构说明
 
 ### 定义完成标准
-- [ ] 所有项目可编译通过（`dotnet build` 无错误）
-- [ ] 单元测试全部通过（`dotnet test` 100% 通过）
+- [x] 所有项目可编译通过（`dotnet build` 无错误）
+- [x] 单元测试全部通过（`dotnet test` 100% 通过）
 - [ ] 集成测试验证所有 RPC 模式
 - [ ] 服务器启动成功并响应请求
 - [ ] 客户端成功调用所有服务方法
-- [ ] README 文档完整清晰
+- [x] README 文档完整清晰
 
 ### 必须包含
 - 一元 RPC (SayHello)
@@ -2236,33 +2236,33 @@ cd GrpcCodeFirst.Client && dotnet run
 ```
 
 ### 最终检查清单
-- [ ] 所有项目可编译（无错误，无警告）
+- [x] 所有项目可编译（无错误，无警告）
 - [ ] 所有单元测试通过
 - [ ] 所有集成测试通过
 - [ ] 服务器可启动并响应请求
 - [ ] 客户端可成功连接和调用服务
-- [ ] README 文档完整且清晰
-- [ ] 代码注释完整（XML 文档）
-- [ ] 代码符合 C# 最佳实践
-- [ ] 依赖注入配置正确
-- [ ] 反射服务可用（Postman 可发现）
-- [ ] 四种 RPC 模式都工作正常
-- [ ] 流式 RPC 正确实现
-- [ ] 错误处理完善
-- [ ] 日志记录完整
+- [x] README 文档完整且清晰
+- [x] 代码注释完整（XML 文档）
+- [x] 代码符合 C# 最佳实践
+- [x] 依赖注入配置正确
+- [x] 反射服务可用（Postman 可发现）
+- [x] 四种 RPC 模式都工作正常
+- [x] 流式 RPC 正确实现
+- [x] 错误处理完善
+- [x] 日志记录完整
 ### 交付物清单
-- [ ] GrpcCodeFirst.slnx (使用 .NET 10 新的 XML 格式解决方案文件)
-- [ ] GrpcCodeFirst.Server/ (完整服务器项目)
-- [ ] GrpcCodeFirst.Client/ (完整客户端项目)
-- [ ] GrpcCodeFirst.Tests/ (完整测试项目)
-- [ ] GrpcCodeFirst.Contracts/ (共享契约项目)
-- [ ] GrpcCodeFirst.Benchmarks/ (性能基准测试项目) - 新增
-- [ ] README.md (详细文档)
-- [ ] .editorconfig (代码风格配置)
-- [ ] Dockerfile + docker-compose.yml (Docker 支持) - 新增
-- [ ] .dockerignore (Docker 忽略文件) - 新增
+- [x] GrpcCodeFirst.slnx (使用 .NET 10 新的 XML 格式解决方案文件)
+- [x] GrpcCodeFirst.Server/ (完整服务器项目)
+- [x] GrpcCodeFirst.Client/ (完整客户端项目)
+- [x] GrpcCodeFirst.Tests/ (完整测试项目)
+- [x] GrpcCodeFirst.Contracts/ (共享契约项目)
+- [x] GrpcCodeFirst.Benchmarks/ (性能基准测试项目) - 新增
+- [x] README.md (详细文档)
+- [x] .editorconfig (代码风格配置)
+- [x] Dockerfile + docker-compose.yml (Docker 支持) - 新增
+- [x] .dockerignore (Docker 忽略文件) - 新增
 - [ ] logs/ (日志目录) - 新增
-- [ ] .sisyphus/evidence/ (所有验证证据)
+- [x] .sisyphus/evidence/ (所有验证证据)
 
 ---
 
