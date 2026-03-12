@@ -3,4 +3,5 @@
   <Project Path="GrpcCodeFirst.Contracts/GrpcCodeFirst.Contracts.csproj" />
   <Project Path="GrpcCodeFirst.Server/GrpcCodeFirst.Server.csproj" />
   <Project Path="GrpcCodeFirst.Tests/GrpcCodeFirst.Tests.csproj" />
+  <Project Path="GrpcCodeFirst.Benchmarks/GrpcCodeFirst.Benchmarks.csproj" />
 </Solution>

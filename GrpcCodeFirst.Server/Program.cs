@@ -1,6 +1,9 @@
 using GrpcCodeFirst.Contracts.Interfaces;
 using GrpcCodeFirst.Server.Services;
 using ProtoBuf.Grpc.Server;
+using Serilog;
+using Serilog.Events;
+using Serilog.Formatting.Json;
 
 namespace GrpcCodeFirst.Server;
 
@@ -14,31 +17,52 @@ public class Program
     /// </summary>
     public static void Main(string[] args)
     {
-        var builder = WebApplication.CreateBuilder(args);
+        Log.Logger = new LoggerConfiguration()
+            .MinimumLevel.Debug()
+            .MinimumLevel.Override("Microsoft", LogEventLevel.Information)
+            .Enrich.FromLogContext()
+            .WriteTo.Console(new JsonFormatter())
+            .WriteTo.File("logs/grpc-.log", rollingInterval: RollingInterval.Day)
+            .CreateLogger();
 
-        // 添加 Code-First gRPC 服务
-        builder.Services.AddCodeFirstGrpc(options =>
+        try
         {
-            options.EnableDetailedErrors = true;
-        });
+            Log.Information("Starting gRPC Server");
+            var builder = WebApplication.CreateBuilder(args);
+            builder.Host.UseSerilog();
 
-        // 添加 Code-First 反射服务
-        builder.Services.AddCodeFirstGrpcReflection();
+            // 添加 Code-First gRPC 服务
+            builder.Services.AddCodeFirstGrpc(options =>
+            {
+                options.EnableDetailedErrors = true;
+            });
 
-        // 注册服务实现
-        builder.Services.AddScoped<IGreeterService, GreeterService>();
+            // 添加 Code-First 反射服务
+            builder.Services.AddCodeFirstGrpcReflection();
 
-        var app = builder.Build();
+            // 注册服务实现
+            builder.Services.AddScoped<IGreeterService, GreeterService>();
 
-        // 注册 gRPC 服务
-        app.MapGrpcService<GreeterService>();
+            var app = builder.Build();
 
-        // 注册反射服务（用于 Postman 调试）
-        app.MapCodeFirstGrpcReflectionService();
+            // 注册 gRPC 服务
+            app.MapGrpcService<GreeterService>();
 
-        // 健康检查端点
-        app.MapGet("/", () => "gRPC Code-First Server is running!");
+            // 注册反射服务（用于 Postman 调试）
+            app.MapCodeFirstGrpcReflectionService();
 
-        app.Run();
+            // 健康检查端点
+            app.MapGet("/", () => "gRPC Code-First Server is running!");
+
+            app.Run();
+        }
+        catch (Exception ex)
+        {
+            Log.Fatal(ex, "Server terminated unexpectedly");
+        }
+        finally
+        {
+            Log.CloseAndFlush();
+        }
     }
 }
