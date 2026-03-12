@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="GrpcCodeFirst.Client/GrpcCodeFirst.Client.csproj" />
+  <Project Path="GrpcCodeFirst.Contracts/GrpcCodeFirst.Contracts.csproj" />
+  <Project Path="GrpcCodeFirst.Server/GrpcCodeFirst.Server.csproj" />
+  <Project Path="GrpcCodeFirst.Tests/GrpcCodeFirst.Tests.csproj" />
+</Solution>
