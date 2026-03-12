@@ -2,29 +2,43 @@ using GrpcCodeFirst.Contracts.Interfaces;
 using GrpcCodeFirst.Server.Services;
 using ProtoBuf.Grpc.Server;
 
-var builder = WebApplication.CreateBuilder(args);
+namespace GrpcCodeFirst.Server;
 
-// 添加 Code-First gRPC 服务
-builder.Services.AddCodeFirstGrpc(options =>
+/// <summary>
+/// 程序入口点
+/// </summary>
+public class Program
 {
-    options.EnableDetailedErrors = true;
-});
+    /// <summary>
+    /// 主方法
+    /// </summary>
+    public static void Main(string[] args)
+    {
+        var builder = WebApplication.CreateBuilder(args);
 
-// 添加 Code-First 反射服务
-builder.Services.AddCodeFirstGrpcReflection();
+        // 添加 Code-First gRPC 服务
+        builder.Services.AddCodeFirstGrpc(options =>
+        {
+            options.EnableDetailedErrors = true;
+        });
 
-// 注册服务实现
-builder.Services.AddScoped<IGreeterService, GreeterService>();
+        // 添加 Code-First 反射服务
+        builder.Services.AddCodeFirstGrpcReflection();
 
-var app = builder.Build();
+        // 注册服务实现
+        builder.Services.AddScoped<IGreeterService, GreeterService>();
 
-// 注册 gRPC 服务
-app.MapGrpcService<GreeterService>();
+        var app = builder.Build();
 
-// 注册反射服务（用于 Postman 调试）
-app.MapCodeFirstGrpcReflectionService();
+        // 注册 gRPC 服务
+        app.MapGrpcService<GreeterService>();
 
-// 健康检查端点
-app.MapGet("/", () => "gRPC Code-First Server is running!");
+        // 注册反射服务（用于 Postman 调试）
+        app.MapCodeFirstGrpcReflectionService();
 
-app.Run();
+        // 健康检查端点
+        app.MapGet("/", () => "gRPC Code-First Server is running!");
+
+        app.Run();
+    }
+}
