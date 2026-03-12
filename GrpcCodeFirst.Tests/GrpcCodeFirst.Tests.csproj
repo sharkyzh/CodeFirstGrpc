@@ -24,6 +24,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\GrpcCodeFirst.Contracts\GrpcCodeFirst.Contracts.csproj" />
+    <ProjectReference Include="..\GrpcCodeFirst.Server\GrpcCodeFirst.Server.csproj" />
   </ItemGroup>
 
 </Project>
