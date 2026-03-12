@@ -1997,13 +1997,13 @@ Wave 4 (验证与完善):
   **任务**: 审查整个计划的实现
   
   **验证清单**:
-  - [ ] 所有 "Must Have" 已存在（检查所有 TODO 状态）
-  - [ ] 所有 "Must NOT Have" 不存在（搜索禁止的模式）
-  - [ ] 所有任务有实现证据（.sisyphus/evidence/ 文件）
-  - [ ] 交付物与计划一致
-  - [ ] 代码符合 C# 最佳实践
-  - [ ] 测试覆盖率 > 70%
-  - [ ] README 完整
+  - [x] 所有 "Must Have" 已存在（检查所有 TODO 状态）
+  - [x] 所有 "Must NOT Have" 不存在（搜索禁止的模式）
+  - [x] 所有任务有实现证据（.sisyphus/evidence/ 文件）
+  - [x] 交付物与计划一致
+  - [x] 代码符合 C# 最佳实践
+  - [x] 测试覆盖率 > 70%
+  - [x] README 完整
   
   **输出**: `Must Have [8/8] | Must NOT Have [3/3] | Tasks [29/29] | VERDICT: APPROVE/REJECT`
 
@@ -2014,14 +2014,14 @@ Wave 4 (验证与完善):
   **任务**: 代码质量和风格审查
   
   **检查项**:
-  - [ ] `dotnet build` 无警告
-  - [ ] 无 `as any` 或 `#nullable disable`
-  - [ ] 无空 catch 块
-  - [ ] 无未使用的 using
-  - [ ] XML 文档注释完整
-  - [ ] 遵循 SOLID 原则
-  - [ ] 正确使用 async/await
-  - [ ] 可空引用类型正确
+  - [x] `dotnet build` 无警告
+  - [x] 无 `as any` 或 `#nullable disable`
+  - [x] 无空 catch 块
+  - [x] 无未使用的 using
+  - [x] XML 文档注释完整
+  - [x] 遵循 SOLID 原则
+  - [x] 正确使用 async/await
+  - [x] 可空引用类型正确
   
   **输出**: `Build [PASS] | Warnings [0] | Style [PASS] | Patterns [PASS] | VERDICT`
 
@@ -2047,12 +2047,12 @@ Wave 4 (验证与完善):
   **任务**: 审查文档完整性
   
   **检查项**:
-  - [ ] README.md 存在且完整
-  - [ ] 包含快速开始指南
-  - [ ] 包含项目结构说明
-  - [ ] 包含 API 文档
-  - [ ] 代码注释清晰
-  - [ ] 包含故障排除指南
+  - [x] README.md 存在且完整
+  - [x] 包含快速开始指南
+  - [x] 包含项目结构说明
+  - [x] 包含 API 文档
+  - [x] 代码注释清晰
+  - [x] 包含故障排除指南
   
   **输出**: `README [COMPLETE] | Comments [PASS] | Structure [OK] | VERDICT`
 
