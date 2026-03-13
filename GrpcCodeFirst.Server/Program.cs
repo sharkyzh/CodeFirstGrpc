@@ -57,6 +57,9 @@ public class Program
 
             // 注册服务实现
             builder.Services.AddScoped<IGreeterService, GreeterService>();
+            builder.Services.AddSingleton<AuthService>();
+
+            builder.Services.AddScoped<IGreeterService, GreeterService>();
 
             // 配置 JWT 认证
             builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
@@ -86,6 +89,20 @@ public class Program
             // 注册 gRPC 服务（[Authorize] 特性保护）
             app.MapGrpcService<GreeterService>();
 
+            // 添加 /login HTTP 端点（允许匿名访问）
+            app.MapPost("/login", (LoginRequest request, AuthService authService) =>
+            {
+                if (string.IsNullOrWhiteSpace(request.UserName))
+                {
+                    return Results.BadRequest(new { error = "用户名不能为空" });
+                }
+
+                var token = authService.GenerateToken(request.UserName);
+                return Results.Ok(new LoginResponse(token));
+            });
+
+            app.MapGrpcService<GreeterService>();
+
             // 注册反射服务（用于 Postman 调试）
             app.MapCodeFirstGrpcReflectionService();
 
@@ -104,3 +121,13 @@ public class Program
         }
     }
 }
+/// <summary>
+/// 登录请求
+/// </summary>
+public record LoginRequest(string UserName);
+
+/// <summary>
+/// 登录响应
+/// </summary>
+public record LoginResponse(string Token);
+

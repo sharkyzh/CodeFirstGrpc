@@ -9,6 +9,7 @@
 - ✅ 客户端流式 RPC (Client Streaming)  
 - ✅ 双向流式 RPC (Bidirectional Streaming)
 - ✅ 依赖注入
+- ✅ JWT 认证（Bearer Token）
 - ✅ gRPC 反射服务（Postman 调试支持）
 - ✅ 单元测试和集成测试
 
@@ -17,6 +18,7 @@
 - .NET 10 SDK
 - protobuf-net.Grpc (Code-First gRPC)
 - ASP.NET Core
+- JWT Bearer 认证
 - xUnit + Moq (测试)
 
 ## 项目结构
@@ -50,10 +52,34 @@ dotnet run
 cd GrpcCodeFirst.Client
 dotnet run
 ```
+客户端会自动获取 JWT Token 并完成认证。
 
 ### 4. 运行测试
 ```bash
 dotnet test
+```
+
+## 认证说明
+
+本项目实现了 JWT Bearer Token 认证：
+
+- **服务端**: `GreeterService` 使用 `[Authorize]` 特性保护
+- **登录端点**: `POST /login` 可匿名访问，接收 `userName` 返回 JWT Token
+- **客户端**: 自动获取 Token 并在 gRPC 调用时附加到请求头
+
+### 手动测试认证流程
+
+```bash
+# 1. 获取 Token（服务器必须先启动）
+curl -X POST https://localhost:5001/login \
+  -H "Content-Type: application/json" \
+  -d '{"userName": "testuser"}' \
+  --insecure
+
+# 返回示例:
+# {"token":"eyJhbGciOiJIUzI1NiIs..."}
+
+# 2. 使用 Token 调用 gRPC 服务（在 Metadata 中添加 Authorization: Bearer <token>）
 ```
 
 ## API 说明
@@ -69,6 +95,13 @@ dotnet test
 | `SumNumbers` | 客户端流式 | 客户端发送数字流，服务器返回总和 |
 | `Chat` | 双向流式 | 实时聊天，服务器回显消息 |
 
+### HTTP 端点
+
+| 端点 | 方法 | 描述 | 认证 |
+|------|------|------|------|
+| `/` | GET | 健康检查 | 匿名 |
+| `/login` | POST | 获取 JWT Token | 匿名 |
+
 ### 消息类型
 
 - `HelloRequest` / `HelloReply` - 一元 RPC 消息
@@ -83,6 +116,8 @@ dotnet test
 2. 在 Postman 中选择 "New gRPC Request"
 3. 输入地址 `localhost:5001`
 4. Postman 会自动发现服务方法
+
+**注意**: 调试认证保护的端点时，需要在 Metadata 中添加 `Authorization: Bearer <your-token>`
 
 ## 许可证
 

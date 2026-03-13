@@ -1,9 +1,12 @@
 {
-  "active_plan": "D:\\Cli\\opencode\\codeFirstGrpc\\.sisyphus\\plans\\grpc-codefirst-net10.md",
-  "started_at": "2026-03-12T08:09:43.065Z",
+  "active_plan": "D:\\Cli\\opencode\\codeFirstGrpc\\.sisyphus\\plans\\jwt-auth-fix.md",
+  "started_at": "2026-03-13T00:49:51.853Z",
   "session_ids": [
+    "ses_31f1ad833ffedzKuPvFhURHpSE",
+    "ses_31b53ba04ffedfm9XRDDpHYymc"
+  ],
     "ses_31f1ad833ffedzKuPvFhURHpSE"
   ],
-  "plan_name": "grpc-codefirst-net10",
+  "plan_name": "jwt-auth-fix",
   "agent": "atlas"
 }

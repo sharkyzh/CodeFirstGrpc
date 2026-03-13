@@ -1,8 +1,8 @@
-using System.Runtime.CompilerServices;
+using Microsoft.AspNetCore.Authorization;
+
 using GrpcCodeFirst.Contracts.Interfaces;
 using GrpcCodeFirst.Contracts.Messages;
 using ProtoBuf.Grpc;
-using Serilog;
 using Serilog.Context;
 
 namespace GrpcCodeFirst.Server.Services;
@@ -10,6 +10,7 @@ namespace GrpcCodeFirst.Server.Services;
 /// <summary>
 /// gRPC 问候服务实现
 /// </summary>
+[Authorize]
 public class GreeterService : IGreeterService
 {
     private readonly ILogger<GreeterService> _logger;

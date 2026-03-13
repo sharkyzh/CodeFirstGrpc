@@ -1,5 +1,4 @@
 using System.ServiceModel;
-using System.Threading.Tasks;
 using GrpcCodeFirst.Contracts.Messages;
 using ProtoBuf.Grpc;
 
