@@ -1,16 +1,15 @@
 ﻿using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Jobs;
 using BenchmarkDotNet.Running;
+using Grpc.Net.Client;
 using GrpcCodeFirst.Contracts.Interfaces;
 using GrpcCodeFirst.Contracts.Messages;
 using GrpcCodeFirst.Server.Services;
-using Grpc.Net.Client;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Server.Kestrel.Core;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
-using ProtoBuf.Grpc;
 using ProtoBuf.Grpc.Client;
 using ProtoBuf.Grpc.Server;
 
@@ -95,10 +94,13 @@ public class RpcBenchmarks
     {
         var count = 0;
 
-        await foreach (var tick in _client!.StreamServerTime())
+        await foreach (var _ in _client!.StreamServerTime())
         {
             count++;
-            if (count >= 10) break;
+            if (count >= 10)
+            {
+                break;
+            }
         }
 
         return count;
@@ -139,7 +141,7 @@ public class RpcBenchmarks
         }
 
         var count = 0;
-        await foreach (var response in _client!.Chat(GenerateMessages()))
+        await foreach (var _ in _client!.Chat(GenerateMessages()))
         {
             count++;
         }

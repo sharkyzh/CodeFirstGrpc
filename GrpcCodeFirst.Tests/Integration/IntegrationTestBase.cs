@@ -1,7 +1,5 @@
-using Grpc.Core;
 using Grpc.Net.Client;
 using GrpcCodeFirst.Contracts.Interfaces;
-using GrpcCodeFirst.Contracts.Messages;
 using GrpcCodeFirst.Server.Services;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;

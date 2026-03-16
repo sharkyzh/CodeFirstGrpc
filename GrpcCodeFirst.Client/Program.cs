@@ -1,5 +1,6 @@
 using Grpc.Core;
 using Grpc.Net.Client;
+using GrpcCodeFirst.Client.Interceptors;
 using GrpcCodeFirst.Contracts.Interfaces;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -7,6 +8,7 @@ using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using ProtoBuf.Grpc.Client;
 using System.Net.Http.Json;
+using Grpc.Core.Interceptors;
 
 namespace GrpcCodeFirst.Client;
 
@@ -129,11 +131,13 @@ class Program
             });
         });
 
-        // 注册 gRPC 客户端
+        // 注册 gRPC 客户端（带拦截器）
         builder.Services.AddScoped<IGreeterService>(provider =>
         {
             var channel = provider.GetRequiredService<GrpcChannel>();
-            return GrpcClientFactory.CreateGrpcService<IGreeterService>(channel);
+            var interceptor = new ClientLoggingInterceptor();
+            var callInvoker = channel.Intercept(interceptor);
+            return GrpcClientFactory.CreateGrpcService<IGreeterService>(callInvoker);
         });
 
         // 添加托管服务
